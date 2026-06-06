@@ -1,0 +1,128 @@
+
+import random
+
+#Esto el molde cliente con la lista de atributos entre () permitidos en el encapsulado, la inicialización del objeto mediante __init__ y ejecución de la asingación de atributos propios con doblepunto
+class Cliente:
+    def __init__(self, nombre, edad, ingresos, categoria, poder):
+        self.nombre = nombre
+        self.edad = edad
+        self.ingresos = ingresos
+        self.categoria = categoria
+        self.poder = poder
+
+    #función para retornar (escribir en pantalla cadena entre collillas dobles concatenado con llamada a valores iniciales de atributos)
+    def obtener_dato(self):
+        return {
+            "nombre": self.nombre,
+            "edad": self.edad,
+            "ingresos": self.ingresos,
+            "categoria": self.categoria,
+            "poder": self.poder
+        }
+
+#molde modelo cliente 
+#se inicializa a si mismo como Falso (no entrenado)
+class ModeloCliente:
+    def __init__(self):
+        self.entrenado = False
+
+    #función define función entrenar toma dos parametros self (si mismo) y clientes, fit
+    def entrenar(self, clientes):
+        print("Entrenando modelo...")
+
+        #iteración que suma (sigma mayor todos los atributos de clientes) divide la cantidad de atributos y divide por el largo (cantidad de atributos)
+        self.promedio_ingresos = (
+            sum(c.ingresos for c in clientes) / len(clientes)
+        )
+
+        #ahora si agigna Verdadero al atributo asi mismo entrenado
+        self.entrenado = True
+
+        print("Modelo entrenado.")
+        print("Promedio de ingresos:", self.promedio_ingresos) # representa en pantalla promedio de ingresos
+
+    #función predecir si es que el modelo no fue entrenado, si es que no tira una excepción
+    def predecir(self, cliente):
+
+        if not self.entrenado:
+            raise Exception(
+                "No es posible predecir antes de entrenar el modelo."
+            )
+
+        if cliente.ingresos >= self.promedio_ingresos * 4:
+            return "Cliente DIOS"
+
+        if cliente.ingresos >= self.promedio_ingresos * 2:
+            return "Cliente MULTIRRICACHÓN"
+
+        elif cliente.ingresos >= self.promedio_ingresos:
+            return "Cliente Clase Medía acomodada"
+
+        elif cliente.ingresos >= self.promedio_ingresos * 0.5:
+            return "Cliente Clase Media"
+        
+        elif cliente.ingresos >= self.promedio_ingresos * 0.25:
+            return "Cliente Pobre"
+
+        else:
+            return "Cliente Fonasa"
+
+
+# -------------------------
+# Crear clientes
+# -------------------------
+
+cliente1 = Cliente(
+    "Juan Sánchez",
+    random.randint(38, 48),
+    random.randint(500000, 1000000),
+    "A",
+    random.randint(100, 10000)
+)
+
+cliente2 = Cliente(
+    "Pedro Pascal",
+    random.randint(18, 65),
+    random.randint(500000, 5000000),
+    "B",
+    random.randint(500000, 1000000)
+)
+
+cliente3 = Cliente(
+    "María la del Barrio",
+    random.randint(18, 32),
+    random.randint(500000, 1000000),
+    "A",
+    random.randint(100, 5000)
+)
+
+# -------------------------
+# Crear modelo
+# -------------------------
+
+modelo = ModeloCliente()
+
+# Intentar predecir antes de entrenar
+try:
+    print(modelo.predecir(cliente1))
+except Exception as e:
+    print("Error:", e)
+
+# Entrenar
+modelo.entrenar([
+    cliente1,
+    cliente2,
+    cliente3,
+])
+
+# Predicciones
+print(cliente1.nombre, "->",
+      modelo.predecir(cliente1))
+
+print(cliente2.nombre, "->",
+      modelo.predecir(cliente2))
+
+print(cliente3.nombre, "->",
+      modelo.predecir(cliente3))
+
+
